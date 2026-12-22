@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
+  <title>Kết quả bầu cử Ủy viên Ban Chấp hành Hội Nhà báo Việt Nam khóa XII (2026 – 2031)</title>
+  <meta name="description" content="Trang thông tin chính thức kết quả bầu cử 51 Ủy viên Ban Chấp hành Hội Nhà báo Việt Nam khóa XII, nhiệm kỳ 2026 – 2031, thông qua ngày 22-12-2026." />
+  <meta property="og:title" content="Kết quả bầu cử Ủy viên Ban Chấp hành Hội Nhà báo Việt Nam khóa XII (2026 – 2031)" />
+  <meta property="og:description" content="Trang thông tin chính thức kết quả bầu cử 51 Ủy viên Ban Chấp hành Hội Nhà báo Việt Nam khóa XII, nhiệm kỳ 2026 – 2031, thông qua ngày 22-12-2026." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — TỐI GIẢN CAO CẤP, TƯƠNG PHẢN RÕ RÀNG
+       ===================================================================== */
+    :root {
+      color-scheme: light only;
+      supported-color-schemes: light;
+
+      --hero-start: #781515;
+      --hero-end: #9B1C1C;
+      --crimson: #991B1B;
+      --crimson-dark: #7F1D1D;
+      --gold: #D97706;
+      --gold-bright: #FBBF24;
+
+      --bg-cream: #FAF8F5;
+      --bg-white: #FFFFFF;
+      --bg-navy: #0F172A;
+
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --ink-light: #64748B;
+      --border: #EAE5DC;
+      --border-soft: #F1ECE3;
+
+      --tier-98: #D97706;
+      --tier-95: #B91C1C;
+      --tier-90: #7F1D1D;
+      --tier-low: #334155;
+
+      --max-w: 1080px;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: light only;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-cream);
+      color-scheme: light only;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input {
+      font-family: var(--font-sans);
+      color-scheme: light only;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      touch-action: manipulation;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    a {
+      color: inherit;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    svg, svg * {
+      transform-box: fill-box;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =====================================================================
+       2. HERO ĐỎ SON THẪM & 3 THẺ KPI TRẮNG NỔI BẮC CẦU
+       ===================================================================== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 55%, var(--gold-bright) 100%);
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
+      will-change: transform;
+      box-shadow: 0 1px 6px rgba(217, 119, 6, 0.35);
+    }
+
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(ellipse 72% 68% at 50% 42%, rgba(190, 32, 32, 0.55) 0%, rgba(120, 21, 21, 0.15) 55%, transparent 100%),
+        linear-gradient(135deg, #4B0909 0%, #781212 30%, #9E1B1B 64%, #5C0C0C 100%);
+      background-size: 100% 100%, 200% 200%;
+      animation: heroGradientFlow 14s ease-in-out infinite;
+      color: #FFFFFF;
+      padding: 68px 0 120px;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      -webkit-filter: blur(55px);
+      filter: blur(55px);
+      will-change: transform, opacity;
+    }
+
+    .hero::before {
+      width: 500px;
+      height: 500px;
+      top: -190px;
+      left: -90px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, rgba(217, 119, 6, 0.08) 55%, transparent 75%);
+      animation: heroOrbFloatA 16s ease-in-out infinite;
+    }
+
+    .hero::after {
+      width: 560px;
+      height: 560px;
+      bottom: -240px;
+      right: -110px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.22) 0%, rgba(185, 28, 28, 0.14) 50%, transparent 72%);
+      animation: heroOrbFloatB 19s ease-in-out infinite;
+    }
+
+    .hero-spotlight {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(860px, 120vw);
+      height: 420px;
+      transform: translate(-50%, -52%);
+      background: radial-gradient(ellipse at center, rgba(254, 240, 138, 0.16) 0%, rgba(217, 119, 6, 0.07) 40%, transparent 72%);
+      pointer-events: none;
+      animation: heroSpotlightPulse 7s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .hero-sunburst {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      width: 680px;
+      height: 680px;
+      margin-top: -340px;
+      margin-left: -340px;
+      pointer-events: none;
+      opacity: 0.11;
+      transform-origin: center center;
+      animation: heroSunburstSpin 90s linear infinite;
+      will-change: transform;
+    }
+
+    .hero-sheen {
+      position: absolute;
+      inset: -40% -20%;
+      background: linear-gradient(
+        110deg,
+        transparent 35%,
+        rgba(251, 191, 36, 0.09) 47%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(251, 191, 36, 0.07) 53%,
+        transparent 65%
+      );
+      pointer-events: none;
+      animation: heroSheenSweep 11s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      pointer-events: none;
+      opacity: 0.065;
+      animation: heroPatternDrift 28s linear infinite;
+      will-change: transform;
+    }
+
+    .hero-frame {
+      position: absolute;
+      inset: 18px 22px 24px;
+      max-width: 1140px;
+      margin: 0 auto;
+      border: 1px solid rgba(251, 191, 36, 0.18);
+      border-radius: 16px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-frame::before,
+    .hero-frame::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: rgba(253, 224, 71, 0.65);
+      border-style: solid;
+    }
+
+    .hero-frame::before {
+      top: -1px;
+      left: -1px;
+      border-width: 2px 0 0 2px;
+      border-top-left-radius: 16px;
+    }
+
+    .hero-frame::after {
+      top: -1px;
+      right: -1px;
+      border-width: 2px 2px 0 0;
+      border-top-right-radius: 16px;
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-mote {
+      position: absolute;
+      bottom: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.95) 0%, rgba(251, 191, 36, 0.45) 55%, transparent 75%);
+      opacity: 0;
+      animation: moteRise var(--dur, 12s) linear var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      min-width: 0;
+      will-change: transform, opacity;
+    }
+
+    .hero-kicker {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FDE68A;
+      text-shadow: 0 2px 10px rgba(45, 5, 5, 0.55);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+
+    .hero-kicker::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #FEF08A, transparent);
+      transform: scaleX(0);
+      animation: kickerLineGlow 3.6s ease-in-out 0.7s infinite;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: clamp(1.9rem, 4.7vw, 3.4rem);
+      line-height: 1.22;
+      margin: 0 0 22px;
+      color: #FFFFFF;
+      letter-spacing: 0.025em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+    }
+
+    .hero-title-main {
+      display: inline-block;
+      color: #FFFFFF;
+      text-shadow:
+        0 2px 0 rgba(74, 8, 8, 0.8),
+        0 6px 24px rgba(36, 4, 4, 0.55),
+        0 0 36px rgba(255, 255, 255, 0.16);
+    }
+
+    .hero-title-gold {
+      display: inline-block;
+      margin-top: 4px;
+      color: #FEF08A;
+      background: linear-gradient(
+        110deg,
+        #FFF9DB 0%,
+        #FDE047 26%,
+        #FFFFFF 48%,
+        #FBBF24 68%,
+        #FEF08A 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-filter: drop-shadow(0 3px 0 rgba(74, 8, 8, 0.72)) drop-shadow(0 8px 22px rgba(36, 4, 4, 0.5));
+      filter: drop-shadow(0 3px 0 rgba(74, 8, 8, 0.72)) drop-shadow(0 8px 22px rgba(36, 4, 4, 0.5));
+      animation: goldTitleShimmer 6.5s ease-in-out 0.9s infinite;
+    }
+
+    .hero-sub {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background-color: rgba(58, 7, 7, 0.44);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 16px rgba(30, 3, 3, 0.22);
+      font-size: 14.5px;
+      color: #FFFDF7;
+      margin: 0;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards;
+    }
+
+    @keyframes heroGradientFlow {
+      0%, 100% { background-position: 0% 0%, 0% 50%; }
+      50% { background-position: 0% 0%, 100% 50%; }
+    }
+
+    @keyframes heroOrbFloatA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+      50% { transform: translate3d(65px, 32px, 0) scale(1.12); opacity: 1; }
+    }
+
+    @keyframes heroOrbFloatB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+      50% { transform: translate3d(-55px, -28px, 0) scale(1.14); opacity: 1; }
+    }
+
+    @keyframes heroSpotlightPulse {
+      0%, 100% { transform: translate(-50%, -52%) scale(1); opacity: 0.85; }
+      50% { transform: translate(-50%, -52%) scale(1.08); opacity: 1; }
+    }
+
+    @keyframes heroSunburstSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes goldTitleShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes heroSheenSweep {
+      0% { transform: translate3d(-65%, 0, 0); }
+      45%, 100% { transform: translate3d(65%, 0, 0); }
+    }
+
+    @keyframes heroPatternDrift {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(60px, 60px, 0); }
+    }
+
+    @keyframes moteRise {
+      0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+      15% { opacity: 0.75; }
+      75% { opacity: 0.45; }
+      100% { transform: translate3d(var(--drift, 18px), -340px, 0) scale(1.15); opacity: 0; }
+    }
+
+    @keyframes heroFadeUp {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes kickerLineGlow {
+      0%, 100% { transform: scaleX(0); opacity: 0; }
+      45%, 55% { transform: scaleX(1); opacity: 1; }
+    }
+
+    .kpi-bridge {
+      position: relative;
+      z-index: 2;
+      margin-top: -64px;
+      margin-bottom: 32px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .kpi-card {
+      min-width: 0;
+      background-color: var(--bg-white);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 24px 24px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .kpi-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 34px rgba(120, 21, 21, 0.12);
+      }
+    }
+
+    .kpi-card.is-primary {
+      border-top-color: var(--crimson);
+    }
+
+    .kpi-val {
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--crimson);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0;
+    }
+
+    /* =====================================================================
+       3. TIÊU ĐỀ MỤC CHUNG
+       ===================================================================== */
+    .section-block {
+      padding: 0 0 48px;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 28px;
+    }
+
+    .section-title {
+      position: relative;
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      line-height: 1.24;
+      color: var(--crimson);
+      letter-spacing: -0.01em;
+      margin: 0 0 16px;
+      padding: 0 0 16px;
+      border-left: none;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 88px;
+      height: 3.5px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 100%);
+    }
+
+    .section-desc {
+      max-width: 680px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      margin: 0 auto;
+      padding-left: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* =====================================================================
+       4. PHẦN 1 — CƠ CẤU PHIẾU BẦU
+       ===================================================================== */
+    .ballot-panel {
+      background-color: var(--bg-white);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+    }
+
+    .ballot-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin: 0 0 12px;
+    }
+
+    .ratio-bar {
+      display: flex;
+      width: 100%;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      background-color: #EFECE6;
+      gap: 2px;
+      margin-bottom: 24px;
+    }
+
+    .ratio-seg {
+      height: 100%;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .ballot-panel.is-visible .ratio-seg {
+      transform: scaleX(1);
+    }
+
+    .ballot-panel.is-visible .ratio-seg.seg-short {
+      transition-delay: 0.14s;
+    }
+
+    .ballot-panel.is-visible .ratio-seg.seg-invalid {
+      transition-delay: 0.26s;
+    }
+
+    .ratio-seg.seg-full {
+      width: 69.28%;
+      background-color: #B91C1C;
+    }
+
+    .ratio-seg.seg-short {
+      width: 30.53%;
+      background-color: var(--gold);
+    }
+
+    .ratio-seg.seg-invalid {
+      width: 0.19%;
+      min-width: 8px;
+      background-color: #334155;
+    }
+
+    .ballot-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .ballot-stats-row > * {
+      min-width: 0;
+    }
+
+    .b-stat-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+      min-width: 0;
+    }
+
+    .b-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transform: translateY(-2px);
+    }
+
+    .b-dot.full { background-color: #B91C1C; }
+    .b-dot.short { background-color: var(--gold); }
+    .b-dot.invalid { background-color: #334155; }
+
+    .b-num {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .b-pct {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-light);
+    }
+
+    .b-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      padding-left: 20px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* =====================================================================
+       5. PHẦN 2 — THANH LỌC STICKY & LƯỚI THẺ 51 ỦY VIÊN
+       ===================================================================== */
+    .filter-bar {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      background-color: var(--bg-white);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 320px;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--ink-light);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 34px 0 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--bg-cream);
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-light);
+      opacity: 1;
+    }
+
+    .search-input:focus {
+      border-color: var(--crimson);
+      background-color: var(--bg-white);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background-color: #E2E8F0;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .pills-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      max-width: 100%;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-white);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pill:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+    }
+
+    .pill.active {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .pill[data-tier="gt98"].active {
+      background-color: var(--tier-98);
+      border-color: var(--tier-98);
+      color: #FFFFFF;
+    }
+
+    .pill[data-tier="95to98"].active {
+      background-color: var(--tier-95);
+      border-color: var(--tier-95);
+      color: #FFFFFF;
+    }
+
+    .pill[data-tier="90to95"].active {
+      background-color: var(--tier-90);
+      border-color: var(--tier-90);
+      color: #FFFFFF;
+    }
+
+    .pill[data-tier="lt90"].active {
+      background-color: var(--tier-low);
+      border-color: var(--tier-low);
+      color: #FFFFFF;
+    }
+
+    .pill.active .pill-dot {
+      background-color: #FFFFFF !important;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .member-card {
+      min-width: 0;
+      background-color: var(--bg-white);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--tier-95);
+      border-radius: 12px;
+      padding: 18px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .member-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(120, 21, 21, 0.08);
+        border-color: #DCD4C6;
+      }
+    }
+
+    .member-card.tier-gt98 { border-left-color: var(--tier-98); }
+    .member-card.tier-95to98 { border-left-color: var(--tier-95); }
+    .member-card.tier-90to95 { border-left-color: var(--tier-90); }
+    .member-card.tier-lt90 { border-left-color: var(--tier-low); }
+
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      min-width: 0;
+    }
+
+    .card-stt {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-light);
+      letter-spacing: 0.05em;
+    }
+
+    .card-pct {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .member-card.tier-gt98 .card-pct {
+      color: var(--tier-98);
+    }
+
+    .member-card.tier-95to98 .card-pct {
+      color: var(--tier-95);
+    }
+
+    .member-card.tier-90to95 .card-pct {
+      color: var(--tier-90);
+    }
+
+    .member-card.tier-lt90 .card-pct {
+      color: var(--tier-low);
+    }
+
+    .card-name {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.32;
+      margin-bottom: 14px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .card-votes {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-light);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .empty-box {
+      background-color: var(--bg-white);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .empty-box p {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .btn-reset {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       6. CHÂN TRANG (DẢI ĐỎ SON ĐỒNG BỘ HERO)
+       ===================================================================== */
+    .footer-band {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 120% at 50% 50%, rgba(190, 32, 32, 0.55) 0%, rgba(120, 21, 21, 0.15) 55%, transparent 100%),
+        linear-gradient(135deg, #4B0909 0%, #781212 30%, #9E1B1B 64%, #5C0C0C 100%);
+      background-size: 100% 100%, 200% 200%;
+      animation: heroGradientFlow 14s ease-in-out infinite;
+      color: #FFFFFF;
+      padding: 32px 0;
+      border-top: 3px solid var(--gold-bright);
+      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.35);
+    }
+
+    .footer-band::before {
+      content: '';
+      position: absolute;
+      inset: -40% -20%;
+      background: linear-gradient(
+        110deg,
+        transparent 35%,
+        rgba(251, 191, 36, 0.08) 47%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(251, 191, 36, 0.06) 53%,
+        transparent 65%
+      );
+      pointer-events: none;
+      animation: heroSheenSweep 11s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      color: #FEF3C7;
+      text-shadow: 0 2px 10px rgba(45, 5, 5, 0.5);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* =====================================================================
+       6B. HIỆU ỨNG CUỘN TRANG (SCROLL REVEAL) & NÚT LÊN ĐẦU TRANG
+       ===================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .member-card.reveal {
+      transform: translate3d(0, 18px, 0) scale(0.985);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease;
+    }
+
+    .member-card.reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .kpi-card.reveal.is-visible:hover {
+        transition-delay: 0ms;
+        transform: translateY(-4px);
+      }
+      .member-card.reveal.is-visible:hover {
+        transition-delay: 0ms;
+        transform: translateY(-3px);
+      }
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      z-index: 60;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: linear-gradient(135deg, var(--hero-start), var(--hero-end));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(120, 21, 21, 0.28);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 14px, 0) scale(0.92);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .back-to-top:hover {
+        transform: translate3d(0, -3px, 0) scale(1.04);
+        box-shadow: 0 12px 26px rgba(120, 21, 21, 0.36);
+      }
+    }
+
+    .back-to-top svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* =====================================================================
+       7. RESPONSIVE
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .filter-bar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        padding: 50px 0 96px;
+      }
+      .hero-frame {
+        inset: 12px 12px 18px;
+      }
+      .hero-sunburst {
+        width: 460px;
+        height: 460px;
+        margin-top: -230px;
+        margin-left: -230px;
+      }
+      .hero-sub {
+        font-size: 13.5px;
+        padding: 7px 14px;
+      }
+      .kpi-bridge {
+        margin-top: -54px;
+        margin-bottom: 26px;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .kpi-card {
+        padding: 20px 18px;
+      }
+      .ballot-panel {
+        padding: 22px 18px;
+      }
+      .ballot-stats-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .search-box {
+        max-width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .search-input {
+        font-size: 16px;
+      }
+    }
+
+    /* =====================================================================
+       8. TỐI ƯU IN ẤN (A4 / XUẤT PDF)
+       ===================================================================== */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .hero {
+        padding: 28px 0 36px;
+      }
+      .hero-title-gold {
+        background: none !important;
+        -webkit-text-fill-color: #FDE047 !important;
+        color: #FDE047 !important;
+        -webkit-filter: none !important;
+        filter: none !important;
+      }
+      .kpi-bridge {
+        margin-top: 16px;
+        margin-bottom: 24px;
+      }
+      .filter-bar,
+      .scroll-progress,
+      .back-to-top,
+      .hero-particles,
+      .hero-sheen,
+      .hero-sunburst,
+      .hero-spotlight {
+        display: none !important;
+      }
+      .reveal,
+      .member-card.reveal,
+      .ratio-seg {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .cards-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
+      .member-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+      }
+      .footer-band {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        border-top: 2px solid #0F172A;
+        padding: 20px 0;
+        animation: none !important;
+      }
+      .footer-band::before {
+        display: none !important;
+      }
+      .site-footer {
+        color: #0F172A !important;
+        text-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ===================================================================
+       HERO ĐỎ SON THẪM
+       =================================================================== -->
+  <header class="hero" id="heroSection">
+    <div class="hero-spotlight" aria-hidden="true"></div>
+
+    <svg class="hero-sunburst" viewBox="0 0 400 400" aria-hidden="true">
+      <g stroke="#FDE047" fill="none" transform="translate(200,200)">
+        <circle r="186" stroke-width="0.9" stroke-dasharray="3 6" />
+        <circle r="148" stroke-width="0.8" opacity="0.7" />
+        <circle r="106" stroke-width="0.7" stroke-dasharray="2 5" opacity="0.55" />
+        <g stroke-width="0.75" opacity="0.65">
+          <line x1="0" y1="-194" x2="0" y2="-112" />
+          <line x1="0" y1="112" x2="0" y2="194" />
+          <line x1="-194" y1="0" x2="-112" y2="0" />
+          <line x1="112" y1="0" x2="194" y2="0" />
+          <line x1="-137" y1="-137" x2="-79" y2="-79" />
+          <line x1="79" y1="79" x2="137" y2="137" />
+          <line x1="137" y1="-137" x2="79" y2="-79" />
+          <line x1="-79" y1="79" x2="-137" y2="137" />
+          <line x1="-74" y1="-179" x2="-43" y2="-103" />
+          <line x1="43" y1="103" x2="74" y2="179" />
+          <line x1="74" y1="-179" x2="43" y2="-103" />
+          <line x1="-43" y1="103" x2="-74" y2="179" />
+          <line x1="-179" y1="-74" x2="-103" y2="-43" />
+          <line x1="103" y1="43" x2="179" y2="74" />
+          <line x1="179" y1="-74" x2="103" y2="-43" />
+          <line x1="-103" y1="43" x2="-179" y2="74" />
+        </g>
+      </g>
+    </svg>
+
+    <div class="hero-sheen" aria-hidden="true"></div>
+
+    <svg class="hero-pattern" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="fineLines" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#FFFFFF" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="1440" height="400" fill="url(#fineLines)" />
+    </svg>
+
+    <div class="hero-frame" aria-hidden="true"></div>
+
+    <div class="hero-particles" aria-hidden="true">
+      <span class="hero-mote" style="left:8%;width:5px;height:5px;--dur:11s;--delay:0s;--drift:18px;"></span>
+      <span class="hero-mote" style="left:16%;width:3px;height:3px;--dur:14s;--delay:-3s;--drift:-14px;"></span>
+      <span class="hero-mote" style="left:25%;width:6px;height:6px;--dur:13s;--delay:-7s;--drift:24px;"></span>
+      <span class="hero-mote" style="left:36%;width:4px;height:4px;--dur:10s;--delay:-2s;--drift:-18px;"></span>
+      <span class="hero-mote" style="left:47%;width:5px;height:5px;--dur:15s;--delay:-5s;--drift:12px;"></span>
+      <span class="hero-mote" style="left:58%;width:3px;height:3px;--dur:12s;--delay:-9s;--drift:-16px;"></span>
+      <span class="hero-mote" style="left:69%;width:6px;height:6px;--dur:14s;--delay:-1s;--drift:20px;"></span>
+      <span class="hero-mote" style="left:79%;width:4px;height:4px;--dur:11s;--delay:-6s;--drift:-22px;"></span>
+      <span class="hero-mote" style="left:88%;width:5px;height:5px;--dur:13s;--delay:-4s;--drift:15px;"></span>
+      <span class="hero-mote" style="left:94%;width:3px;height:3px;--dur:10s;--delay:-8s;--drift:-10px;"></span>
+    </div>
+
+    <div class="container hero-content" id="heroContent">
+      <div class="hero-kicker">ĐẠI HỘI ĐẠI BIỂU TOÀN QUỐC HỘI NHÀ BÁO VIỆT NAM KHÓA XII</div>
+      <h1 class="hero-title"><span class="hero-title-main">KẾT QUẢ BẦU CỬ</span><br><span class="hero-title-gold">BAN CHẤP HÀNH KHÓA XII</span></h1>
+      <p class="hero-sub">Nhiệm kỳ 2026 – 2031 • Thông qua ngày 22-12-2026</p>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       3 THẺ KPI TRẮNG NỔI BẮC CẦU QUA MÉP HERO
+       =================================================================== -->
+  <section class="kpi-bridge" aria-label="Các chỉ số tổng quan">
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="kpi-card reveal" style="--reveal-delay: 80ms;">
+          <div class="kpi-val tabular" data-count-target="511" data-count-suffix=" / 511">511 / 511</div>
+          <div class="kpi-label">Phiếu phát ra/thu về</div>
+        </div>
+        <div class="kpi-card reveal" style="--reveal-delay: 180ms;">
+          <div class="kpi-val tabular" data-count-target="510">510</div>
+          <div class="kpi-label">Phiếu hợp lệ</div>
+        </div>
+        <div class="kpi-card is-primary reveal" style="--reveal-delay: 280ms;">
+          <div class="kpi-val tabular" data-count-target="51">51</div>
+          <div class="kpi-label">Ủy viên BCH trúng cử</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PHẦN 1 — CƠ CẤU PHIẾU BẦU
+       =================================================================== -->
+  <section class="section-block" aria-label="Cơ cấu phiếu bầu">
+    <div class="container">
+      <div class="ballot-panel reveal">
+        <div class="ballot-kicker">CƠ CẤU 511 PHIẾU THU VỀ</div>
+
+        <div class="ratio-bar" role="img" aria-label="354 phiếu bầu đủ, 156 phiếu bầu thiếu, 1 phiếu không hợp lệ">
+          <div class="ratio-seg seg-full" title="354 phiếu bầu đủ số lượng (69,28%)"></div>
+          <div class="ratio-seg seg-short" title="156 phiếu bầu thiếu (30,53%)"></div>
+          <div class="ratio-seg seg-invalid" title="1 phiếu không hợp lệ (0,20%)"></div>
+        </div>
+
+        <div class="ballot-stats-row">
+          <div>
+            <div class="b-stat-top">
+              <span class="b-dot full"></span>
+              <span class="b-num tabular" data-count-target="354">354</span>
+              <span class="b-pct tabular">(69,28%)</span>
+            </div>
+            <div class="b-desc">Phiếu bầu đủ số lượng</div>
+          </div>
+
+          <div>
+            <div class="b-stat-top">
+              <span class="b-dot short"></span>
+              <span class="b-num tabular" data-count-target="156">156</span>
+              <span class="b-pct tabular">(30,53%)</span>
+            </div>
+            <div class="b-desc">Phiếu bầu thiếu so với số lượng cần bầu</div>
+          </div>
+
+          <div>
+            <div class="b-stat-top">
+              <span class="b-dot invalid"></span>
+              <span class="b-num tabular" data-count-target="1">1</span>
+              <span class="b-pct tabular">(0,20%)</span>
+            </div>
+            <div class="b-desc">Phiếu không hợp lệ (bầu nhiều hơn số lượng quy định)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PHẦN 2 — DANH SÁCH 51 ỦY VIÊN BAN CHẤP HÀNH TRÚNG CỬ
+       =================================================================== -->
+  <section class="section-block" aria-labelledby="sec2Title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="sec2Title" class="section-title">Danh sách 51 Ủy viên Ban Chấp hành trúng cử</h2>
+        <p class="section-desc">
+          Xếp theo số phiếu từ cao xuống thấp; trường hợp đồng phiếu xếp theo thứ tự biên bản Đại hội. Tỉ lệ % tính trên tổng số 511 đại biểu được triệu tập.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Tìm họ và tên Ủy viên..."
+            aria-label="Tìm kiếm Ủy viên theo họ và tên"
+          />
+          <button type="button" id="searchClear" class="search-clear" aria-label="Xóa từ khóa">×</button>
+        </div>
+
+        <div class="pills-group" role="group" aria-label="Lọc theo ngưỡng tỷ lệ phiếu">
+          <button type="button" class="pill active" data-tier="all">Tất cả (51)</button>
+          <button type="button" class="pill" data-tier="gt98">
+            <span class="pill-dot" style="background:#D97706;"></span>Trên 98% (9)
+          </button>
+          <button type="button" class="pill" data-tier="95to98">
+            <span class="pill-dot" style="background:#B91C1C;"></span>95% – 98% (24)
+          </button>
+          <button type="button" class="pill" data-tier="90to95">
+            <span class="pill-dot" style="background:#7F1D1D;"></span>90% – 95% (16)
+          </button>
+          <button type="button" class="pill" data-tier="lt90">
+            <span class="pill-dot" style="background:#334155;"></span>Dưới 90% (2)
+          </button>
+        </div>
+      </div>
+
+      <div id="cardsGrid" class="cards-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       CHÂN TRANG (NAVY ĐẬM)
+       =================================================================== -->
+  <section class="footer-band reveal" aria-label="Chân trang">
+    <div class="container">
+      <footer class="site-footer">
+        Kết quả bầu cử Ủy viên Ban Chấp hành Hội Nhà báo Việt Nam khóa XII (2026 – 2031)
+      </footer>
+    </div>
+  </section>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. DỮ LIỆU 51 ỦY VIÊN BAN CHẤP HÀNH TRÚNG CỬ (CHÍNH XÁC 100%)
+         ===================================================================== */
+      const ELECTED_51 = [
+        { stt: 1, name: 'Đoàn Xuân Bộ', votes: 507, pct: 99.22 },
+        { stt: 2, name: 'Phạm Mạnh Hùng', votes: 507, pct: 99.22 },
+        { stt: 3, name: 'Đỗ Đức Hoàng', votes: 506, pct: 99.02 },
+        { stt: 4, name: 'Lê Văn Minh', votes: 505, pct: 98.83 },
+        { stt: 5, name: 'Nguyễn Thế Lãm', votes: 502, pct: 98.24 },
+        { stt: 6, name: 'Phan Toàn Thắng', votes: 502, pct: 98.24 },
+        { stt: 7, name: 'Lê Trường Giang', votes: 501, pct: 98.04 },
+        { stt: 8, name: 'Lê Hồng Phước', votes: 501, pct: 98.04 },
+        { stt: 9, name: 'Mai Đức Thông', votes: 501, pct: 98.04 },
+        { stt: 10, name: 'Hoàng Minh Sơn', votes: 500, pct: 97.85 },
+        { stt: 11, name: 'Phạm Văn Tuấn', votes: 500, pct: 97.85 },
+        { stt: 12, name: 'Nguyễn Thanh Liêm', votes: 499, pct: 97.65 },
+        { stt: 13, name: 'Trần Minh Ngọc', votes: 499, pct: 97.65 },
+        { stt: 14, name: 'Trương Thành Trung', votes: 499, pct: 97.65 },
+        { stt: 15, name: 'Hồ Xuân Ánh', votes: 498, pct: 97.46 },
+        { stt: 16, name: 'Đào Phạm Hoàng Quyên', votes: 498, pct: 97.46 },
+        { stt: 17, name: 'Trần Thái Sơn', votes: 498, pct: 97.46 },
+        { stt: 18, name: 'Nguyễn Văn Hoài', votes: 497, pct: 97.26 },
+        { stt: 19, name: 'Lê Quốc Minh', votes: 497, pct: 97.26 },
+        { stt: 20, name: 'Nguyễn Ngọc Toàn', votes: 496, pct: 97.06 },
+        { stt: 21, name: 'Nguyễn Thị Trường Giang', votes: 495, pct: 96.87 },
+        { stt: 22, name: 'Tống Văn Thanh', votes: 495, pct: 96.87 },
+        { stt: 23, name: 'Nguyễn Thị Sự', votes: 494, pct: 96.67 },
+        { stt: 24, name: 'Nguyễn Mạnh Tuấn', votes: 494, pct: 96.67 },
+        { stt: 25, name: 'Lê Trần Nguyên Huy', votes: 493, pct: 96.48 },
+        { stt: 26, name: 'Đặng Thị Thu Hương', votes: 493, pct: 96.48 },
+        { stt: 27, name: 'Nguyễn Hồng Sâm', votes: 493, pct: 96.48 },
+        { stt: 28, name: 'Ngô Minh Toàn', votes: 493, pct: 96.48 },
+        { stt: 29, name: 'Phạm Văn Tú', votes: 492, pct: 96.28 },
+        { stt: 30, name: 'Dương Trung Ý', votes: 492, pct: 96.28 },
+        { stt: 31, name: 'Phạm Thị Thanh Huyền', votes: 491, pct: 96.09 },
+        { stt: 32, name: 'Lê Huy Toàn', votes: 490, pct: 95.89 },
+        { stt: 33, name: 'Vũ Văn Thượng', votes: 489, pct: 95.69 },
+        { stt: 34, name: 'Phùng Công Sưởng', votes: 484, pct: 94.72 },
+        { stt: 35, name: 'Trần Trọng Dũng', votes: 483, pct: 94.52 },
+        { stt: 36, name: 'Đào Bích Vân', votes: 483, pct: 94.52 },
+        { stt: 37, name: 'Huỳnh Tấn Phát', votes: 481, pct: 94.13 },
+        { stt: 38, name: 'Nguyễn Ngọc Thạch', votes: 481, pct: 94.13 },
+        { stt: 39, name: 'Tạ Đình Nghĩa', votes: 480, pct: 93.93 },
+        { stt: 40, name: 'Nguyễn Đức Lợi', votes: 478, pct: 93.54 },
+        { stt: 41, name: 'Nguyễn Ngọc Hiển', votes: 474, pct: 92.76 },
+        { stt: 42, name: 'Đỗ Triệu Phong', votes: 472, pct: 92.37 },
+        { stt: 43, name: 'Phạm Đức Thái', votes: 471, pct: 92.17 },
+        { stt: 44, name: 'Phí Quốc Thuyên', votes: 470, pct: 91.98 },
+        { stt: 45, name: 'Nguyễn Văn Minh', votes: 467, pct: 91.39 },
+        { stt: 46, name: 'Hoàng Chung Thảo', votes: 466, pct: 91.19 },
+        { stt: 47, name: 'Trần Thị Hương Giang', votes: 462, pct: 90.41 },
+        { stt: 48, name: 'Lê Mỹ Ái Linh', votes: 462, pct: 90.41 },
+        { stt: 49, name: 'Nguyễn Thị Hải Vân', votes: 460, pct: 90.02 },
+        { stt: 50, name: 'Lê Thế Vinh', votes: 442, pct: 86.50 },
+        { stt: 51, name: 'Vũ Mạnh Hà', votes: 421, pct: 82.39 }
+      ];
+
+      /* =====================================================================
+         2. TRẠNG THÁI & TIỆN ÍCH
+         ===================================================================== */
+      let activeTier = 'all';
+      let searchQuery = '';
+
+      function normalizeVi(str) {
+        return str
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/Đ/g, 'D')
+          .toLowerCase()
+          .trim();
+      }
+
+      function formatPct(num) {
+        return num.toFixed(2).replace('.', ',');
+      }
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function getTierKey(pct) {
+        if (pct >= 98) return 'gt98';
+        if (pct >= 95) return '95to98';
+        if (pct >= 90) return '90to95';
+        return 'lt90';
+      }
+
+      let heightTimer = null;
+
+      function notifyHeight() {
+        try {
+          if (window.parent && window.parent !== window) {
+            const height = Math.ceil(
+              Math.max(
+                document.body ? document.body.scrollHeight : 0,
+                document.documentElement ? document.documentElement.scrollHeight : 0,
+                document.documentElement ? document.documentElement.getBoundingClientRect().height : 0
+              )
+            );
+            window.parent.postMessage({ type: 'resize-infographic', height: height }, '*');
+            if (window.parentIFrame && typeof window.parentIFrame.size === 'function') {
+              window.parentIFrame.size(height);
+            }
+          }
+        } catch (err) {
+          // Bỏ qua nếu bị chặn cross-origin
+        }
+      }
+
+      function scheduleNotifyHeight() {
+        if (heightTimer) return;
+        heightTimer = requestAnimationFrame(function () {
+          heightTimer = null;
+          notifyHeight();
+        });
+      }
+
+      /* =====================================================================
+         3. LỌC, TÌM KIẾM & HIỂN THỊ LƯỚI THẺ 51 ỦY VIÊN
+         ===================================================================== */
+      const cardsGrid = document.getElementById('cardsGrid');
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+
+      const isInIframe = (function () {
+        try {
+          return window.self !== window.top;
+        } catch (e) {
+          return true;
+        }
+      })();
+
+      let revealObserver = null;
+
+      function animateCountUp(el) {
+        if (!el || el.dataset.counted === '1') return;
+        el.dataset.counted = '1';
+
+        const target = parseInt(el.getAttribute('data-count-target'), 10);
+        const suffix = el.getAttribute('data-count-suffix') || '';
+        if (isNaN(target) || target <= 1) {
+          if (!isNaN(target)) el.textContent = target + suffix;
+          return;
+        }
+
+        const duration = 900;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(eased * target);
+          el.textContent = current + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = target + suffix;
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      function markRevealed(el) {
+        if (!el || el.classList.contains('is-visible')) return;
+        el.classList.add('is-visible');
+        el.querySelectorAll('[data-count-target]').forEach(animateCountUp);
+        if (revealObserver) {
+          revealObserver.unobserve(el);
+        }
+      }
+
+      function revealInView(forceAll) {
+        const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+        const pending = document.querySelectorAll('.reveal:not(.is-visible)');
+        pending.forEach(function (el) {
+          if (forceAll) {
+            markRevealed(el);
+            return;
+          }
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= vh + 80) {
+            markRevealed(el);
+          }
+        });
+      }
+
+      function setupRevealObserver() {
+        if (!('IntersectionObserver' in window)) {
+          revealInView(true);
+          return;
+        }
+
+        revealObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              markRevealed(entry.target);
+            });
+          },
+          { threshold: 0.05, rootMargin: '0px 0px 40px 0px' }
+        );
+
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      }
+
+      function observeCards() {
+        if (!cardsGrid) return;
+        const cards = cardsGrid.querySelectorAll('.member-card.reveal');
+        if (!revealObserver) {
+          cards.forEach(markRevealed);
+          return;
+        }
+        cards.forEach(function (card) {
+          revealObserver.observe(card);
+        });
+        revealInView(false);
+      }
+
+      function renderCards() {
+        if (!cardsGrid) return;
+        const q = normalizeVi(searchQuery);
+        const filtered = ELECTED_51.filter(function (item) {
+          const matchTier = activeTier === 'all' || getTierKey(item.pct) === activeTier;
+          const matchSearch = !q || normalizeVi(item.name).indexOf(q) !== -1;
+          return matchTier && matchSearch;
+        });
+
+        if (filtered.length === 0) {
+          cardsGrid.style.display = 'block';
+          cardsGrid.innerHTML =
+            '<div class="empty-box">' +
+              '<p>Không tìm thấy Ủy viên phù hợp với từ khóa hoặc bộ lọc hiện tại.</p>' +
+              '<button type="button" id="btnReset" class="btn-reset">Hiển thị lại tất cả</button>' +
+            '</div>';
+          const btnReset = document.getElementById('btnReset');
+          if (btnReset) btnReset.addEventListener('click', resetFilters);
+          scheduleNotifyHeight();
+          return;
+        }
+
+        const cols = window.innerWidth <= 640 ? 1 : (window.innerWidth <= 960 ? 2 : 3);
+        cardsGrid.style.display = 'grid';
+        cardsGrid.innerHTML = filtered.map(function (item, idx) {
+          const tier = getTierKey(item.pct);
+          const delay = (idx % cols) * 55;
+          return (
+            '<article class="member-card tier-' + tier + ' reveal" style="--reveal-delay:' + delay + 'ms;">' +
+              '<div class="card-top">' +
+                '<span class="card-stt tabular">#' + pad2(item.stt) + '</span>' +
+                '<span class="card-pct tabular">' + formatPct(item.pct) + '%</span>' +
+              '</div>' +
+              '<div class="card-name">' + item.name + '</div>' +
+              '<div class="card-votes tabular">' + item.votes + ' / 511 phiếu</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        observeCards();
+        scheduleNotifyHeight();
+      }
+
+      function resetFilters() {
+        activeTier = 'all';
+        searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        if (searchClear) searchClear.classList.remove('visible');
+        document.querySelectorAll('.pill').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tier') === 'all');
+        });
+        renderCards();
+      }
+
+      document.querySelectorAll('.pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTier = btn.getAttribute('data-tier');
+          document.querySelectorAll('.pill').forEach(function (p) {
+            p.classList.toggle('active', p === btn);
+          });
+          renderCards();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          searchQuery = searchInput.value;
+          if (searchClear) searchClear.classList.toggle('visible', searchQuery.length > 0);
+          renderCards();
+        });
+      }
+
+      if (searchClear) {
+        searchClear.addEventListener('click', function () {
+          searchQuery = '';
+          if (searchInput) {
+            searchInput.value = '';
+            searchInput.focus();
+          }
+          searchClear.classList.remove('visible');
+          renderCards();
+        });
+      }
+
+      /* =====================================================================
+         4. HIỆU ỨNG CUỘN TRANG, PARALLAX BÌA & TỐI ƯU IFRAME CMS
+         ===================================================================== */
+      const scrollProgress = document.getElementById('scrollProgress');
+      const backToTop = document.getElementById('backToTop');
+      const heroSection = document.getElementById('heroSection');
+      const heroContent = document.getElementById('heroContent');
+      let scrollTicking = false;
+
+      function updateScrollEffects() {
+        scrollTicking = false;
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+
+        if (scrollProgress) {
+          const scaleVal = 'scaleX(' + ratio + ')';
+          scrollProgress.style.webkitTransform = scaleVal;
+          scrollProgress.style.transform = scaleVal;
+        }
+
+        if (backToTop) {
+          backToTop.classList.toggle('visible', scrollY > 360);
+        }
+
+        if (heroSection && heroContent) {
+          const heroHeight = heroSection.offsetHeight || 360;
+          if (scrollY <= heroHeight + 60) {
+            const offset = Math.min(scrollY * 0.22, 56);
+            const fade = Math.max(1 - scrollY / (heroHeight * 1.15), 0.25);
+            const translateVal = 'translate3d(0, ' + offset.toFixed(1) + 'px, 0)';
+            heroContent.style.webkitTransform = translateVal;
+            heroContent.style.transform = translateVal;
+            heroContent.style.opacity = fade.toFixed(3);
+          }
+        }
+
+        revealInView(false);
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollEffects);
+        }
+      }, { passive: true });
+
+      if (backToTop) {
+        backToTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      window.addEventListener('resize', function () {
+        scheduleNotifyHeight();
+        updateScrollEffects();
+      }, { passive: true });
+
+      function init() {
+        setupRevealObserver();
+        renderCards();
+        updateScrollEffects();
+        revealInView(false);
+        scheduleNotifyHeight();
+
+        if (isInIframe) {
+          setTimeout(function () {
+            if (document.documentElement.scrollHeight <= window.innerHeight + 120) {
+              revealInView(true);
+            } else {
+              revealInView(false);
+            }
+            scheduleNotifyHeight();
+          }, 350);
+        }
+
+        if ('ResizeObserver' in window) {
+          const ro = new ResizeObserver(scheduleNotifyHeight);
+          ro.observe(document.body);
+        }
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(scheduleNotifyHeight);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+      window.addEventListener('load', function () {
+        updateScrollEffects();
+        revealInView(false);
+        scheduleNotifyHeight();
+      });
+    })();
+  </script>
+</body>
+</html>

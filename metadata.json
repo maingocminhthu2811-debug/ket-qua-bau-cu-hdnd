@@ -1,0 +1,6 @@
+{
+  "name": "Kết quả bầu cử Ủy viên Ban Chấp hành Hội Nhà báo Việt Nam khóa XII (2026 – 2031)",
+  "description": "Trang thông tin chính thức kết quả bầu cử 51 Ủy viên Ban Chấp hành Hội Nhà báo Việt Nam khóa XII, nhiệm kỳ 2026 – 2031, thông qua ngày 22/12/2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

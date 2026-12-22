@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kết quả bầu cử Ủy viên Ban Chấp hành Hội Nhà báo Việt Nam khóa XII (2026 – 2031)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — TỐI GIẢN CAO CẤP, TƯƠNG PHẢN RÕ RÀNG
+       ===================================================================== */
+    :root {
+      --hero-start: #781515;
+      --hero-end: #9B1C1C;
+      --crimson: #991B1B;
+      --crimson-dark: #7F1D1D;
+      --gold: #D97706;
+      --gold-bright: #FBBF24;
+
+      --bg-cream: #FAF8F5;
+      --bg-white: #FFFFFF;
+      --bg-navy: #0F172A;
+
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --ink-light: #64748B;
+      --border: #EAE5DC;
+      --border-soft: #F1ECE3;
+
+      --tier-98: #D97706;
+      --tier-95: #B91C1C;
+      --tier-90: #7F1D1D;
+      --tier-low: #334155;
+
+      --max-w: 1080px;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-cream);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input {
+      font-family: var(--font-sans);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =====================================================================
+       2. HERO ĐỎ SON THẪM & 3 THẺ KPI TRẮNG NỔI BẮC CẦU
+       ===================================================================== */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-end) 100%);
+      color: #FFFFFF;
+      padding: 64px 0 112px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.06;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.2;
+      margin: 0 0 16px;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.88);
+      margin: 0;
+      font-weight: 400;
+    }
+
+    .kpi-bridge {
+      position: relative;
+      z-index: 2;
+      margin-top: -64px;
+      margin-bottom: 32px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 24px 24px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+
+    .kpi-card.is-primary {
+      border-top-color: var(--crimson);
+    }
+
+    .kpi-val {
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-card.is-primary .kpi-val {
+      color: var(--crimson);
+    }
+
+    .kpi-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0;
+    }
+
+    /* =====================================================================
+       3. TIÊU ĐỀ MỤC CHUNG
+       ===================================================================== */
+    .section-block {
+      padding: 0 0 48px;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      line-height: 1.25;
+      color: var(--ink);
+      margin: 0 0 8px;
+      padding-left: 16px;
+      border-left: 4px solid var(--crimson);
+    }
+
+    .section-desc {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    /* =====================================================================
+       4. PHẦN 1 — CƠ CẤU PHIẾU BẦU
+       ===================================================================== */
+    .ballot-panel {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+    }
+
+    .ballot-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin: 0 0 12px;
+    }
+
+    .ratio-bar {
+      display: flex;
+      width: 100%;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      background-color: #EFECE6;
+      gap: 2px;
+      margin-bottom: 24px;
+    }
+
+    .ratio-seg {
+      height: 100%;
+    }
+
+    .ratio-seg.seg-full {
+      width: 69.28%;
+      background-color: #B91C1C;
+    }
+
+    .ratio-seg.seg-short {
+      width: 30.53%;
+      background-color: var(--gold);
+    }
+
+    .ratio-seg.seg-invalid {
+      width: 0.19%;
+      min-width: 8px;
+      background-color: #334155;
+    }
+
+    .ballot-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .b-stat-top {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .b-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transform: translateY(-2px);
+    }
+
+    .b-dot.full { background-color: #B91C1C; }
+    .b-dot.short { background-color: var(--gold); }
+    .b-dot.invalid { background-color: #334155; }
+
+    .b-num {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .b-pct {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-light);
+    }
+
+    .b-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      padding-left: 20px;
+    }
+
+    /* =====================================================================
+       5. PHẦN 2 — THANH LỌC STICKY & LƯỚI THẺ 51 ỦY VIÊN
+       ===================================================================== */
+    .filter-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--ink-light);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 34px 0 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--bg-cream);
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--crimson);
+      background-color: var(--bg-white);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 50%;
+      background-color: #E2E8F0;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .pills-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-white);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .pill.active {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .pill[data-tier="gt98"].active {
+      background-color: var(--tier-98);
+      border-color: var(--tier-98);
+    }
+
+    .pill[data-tier="95to98"].active {
+      background-color: var(--tier-95);
+      border-color: var(--tier-95);
+    }
+
+    .pill[data-tier="90to95"].active {
+      background-color: var(--tier-90);
+      border-color: var(--tier-90);
+    }
+
+    .pill[data-tier="lt90"].active {
+      background-color: var(--tier-low);
+      border-color: var(--tier-low);
+    }
+
+    .pill.active .pill-dot {
+      background-color: #FFFFFF !important;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .member-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--tier-95);
+      border-radius: 12px;
+      padding: 18px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(120, 21, 21, 0.08);
+      border-color: #DCD4C6;
+    }
+
+    .member-card.tier-gt98 { border-left-color: var(--tier-98); }
+    .member-card.tier-95to98 { border-left-color: var(--tier-95); }
+    .member-card.tier-90to95 { border-left-color: var(--tier-90); }
+    .member-card.tier-lt90 { border-left-color: var(--tier-low); }
+
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .card-stt {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-light);
+      letter-spacing: 0.05em;
+    }
+
+    .card-pct {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .member-card.tier-gt98 .card-pct {
+      color: var(--tier-98);
+    }
+
+    .member-card.tier-95to98 .card-pct {
+      color: var(--tier-95);
+    }
+
+    .card-name {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.32;
+      margin-bottom: 14px;
+    }
+
+    .card-votes {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    .mobile-more-wrap {
+      display: none;
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .mobile-more-wrap.visible {
+      display: block;
+    }
+
+    .btn-more {
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--crimson);
+      background-color: var(--bg-white);
+      color: var(--crimson);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-more:hover {
+      background-color: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .empty-box {
+      background-color: var(--bg-white);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .empty-box p {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+    }
+
+    .btn-reset {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       6. CHÂN TRANG (DẢI NAVY ĐẬM #0F172A)
+       ===================================================================== */
+    .footer-band {
+      background-color: var(--bg-navy);
+      color: #F8FAFC;
+      padding: 28px 0;
+      border-top: 3px solid var(--gold);
+    }
+
+    .site-footer {
+      text-align: center;
+      font-size: 13.5px;
+      color: #CBD5E1;
+    }
+
+    /* =====================================================================
+       7. RESPONSIVE
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .filter-bar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        padding: 48px 0 92px;
+      }
+      .kpi-bridge {
+        margin-top: -54px;
+        margin-bottom: 26px;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .kpi-card {
+        padding: 20px 18px;
+      }
+      .ballot-panel {
+        padding: 22px 18px;
+      }
+      .ballot-stats-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .search-box {
+        max-width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    /* =====================================================================
+       8. TỐI ƯU IN ẤN (A4 / XUẤT PDF)
+       ===================================================================== */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .hero {
+        padding: 28px 0 36px;
+      }
+      .kpi-bridge {
+        margin-top: 16px;
+        margin-bottom: 24px;
+      }
+      .filter-bar,
+      .mobile-more-wrap {
+        display: none !important;
+      }
+      .cards-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
+      .member-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+      }
+      .footer-band {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        border-top: 2px solid #0F172A;
+        padding: 20px 0;
+      }
+      .site-footer {
+        color: #0F172A !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===================================================================
+       HERO ĐỎ SON THẪM
+       =================================================================== -->
+  <header class="hero">
+    <svg class="hero-pattern" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="fineLines" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#FFFFFF" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="1440" height="400" fill="url(#fineLines)" />
+    </svg>
+
+    <div class="container hero-content">
+      <div class="hero-kicker">ĐẠI HỘI ĐẠI BIỂU TOÀN QUỐC HỘI NHÀ BÁO VIỆT NAM KHÓA XII</div>
+      <h1 class="hero-title">Kết quả bầu cử Ban Chấp hành khóa XII</h1>
+      <p class="hero-sub">Nhiệm kỳ 2026 – 2031 • Thông qua ngày 22/12/2026</p>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       3 THẺ KPI TRẮNG NỔI BẮC CẦU QUA MÉP HERO
+       =================================================================== -->
+  <section class="kpi-bridge" aria-label="Các chỉ số tổng quan">
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val tabular">511 / 511</div>
+          <div class="kpi-label">Phiếu phát ra/thu về</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val tabular">510</div>
+          <div class="kpi-label">Phiếu hợp lệ</div>
+        </div>
+        <div class="kpi-card is-primary">
+          <div class="kpi-val tabular">51</div>
+          <div class="kpi-label">Ủy viên BCH trúng cử</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PHẦN 1 — CƠ CẤU PHIẾU BẦU
+       =================================================================== -->
+  <section class="section-block" aria-label="Cơ cấu phiếu bầu">
+    <div class="container">
+      <div class="ballot-panel">
+        <div class="ballot-kicker">CƠ CẤU 511 PHIẾU THU VỀ</div>
+
+        <div class="ratio-bar" role="img" aria-label="354 phiếu bầu đủ, 156 phiếu bầu thiếu, 1 phiếu không hợp lệ">
+          <div class="ratio-seg seg-full" title="354 phiếu bầu đủ số lượng (69,28%)"></div>
+          <div class="ratio-seg seg-short" title="156 phiếu bầu thiếu (30,53%)"></div>
+          <div class="ratio-seg seg-invalid" title="1 phiếu không hợp lệ (0,20%)"></div>
+        </div>
+
+        <div class="ballot-stats-row">
+          <div>
+            <div class="b-stat-top">
+              <span class="b-dot full"></span>
+              <span class="b-num tabular">354</span>
+              <span class="b-pct tabular">(69,28%)</span>
+            </div>
+            <div class="b-desc">Phiếu bầu đủ số lượng</div>
+          </div>
+
+          <div>
+            <div class="b-stat-top">
+              <span class="b-dot short"></span>
+              <span class="b-num tabular">156</span>
+              <span class="b-pct tabular">(30,53%)</span>
+            </div>
+            <div class="b-desc">Phiếu bầu thiếu so với số lượng cần bầu</div>
+          </div>
+
+          <div>
+            <div class="b-stat-top">
+              <span class="b-dot invalid"></span>
+              <span class="b-num tabular">1</span>
+              <span class="b-pct tabular">(0,20%)</span>
+            </div>
+            <div class="b-desc">Phiếu không hợp lệ (bầu nhiều hơn số lượng quy định)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PHẦN 2 — DANH SÁCH 51 ỦY VIÊN BAN CHẤP HÀNH TRÚNG CỬ
+       =================================================================== -->
+  <section class="section-block" aria-labelledby="sec2Title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="sec2Title" class="section-title">Danh sách 51 Ủy viên Ban Chấp hành trúng cử</h2>
+        <p class="section-desc">
+          Xếp theo số phiếu từ cao xuống thấp; trường hợp đồng phiếu xếp theo thứ tự biên bản Đại hội. Tỉ lệ % tính trên tổng số 511 đại biểu được triệu tập.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Tìm họ và tên Ủy viên..."
+            aria-label="Tìm kiếm Ủy viên theo họ và tên"
+          />
+          <button type="button" id="searchClear" class="search-clear" aria-label="Xóa từ khóa">×</button>
+        </div>
+
+        <div class="pills-group" role="group" aria-label="Lọc theo ngưỡng tỷ lệ phiếu">
+          <button type="button" class="pill active" data-tier="all">Tất cả (51)</button>
+          <button type="button" class="pill" data-tier="gt98">
+            <span class="pill-dot" style="background:#D97706;"></span>Trên 98% (9)
+          </button>
+          <button type="button" class="pill" data-tier="95to98">
+            <span class="pill-dot" style="background:#B91C1C;"></span>95% – 98% (24)
+          </button>
+          <button type="button" class="pill" data-tier="90to95">
+            <span class="pill-dot" style="background:#7F1D1D;"></span>90% – 95% (16)
+          </button>
+          <button type="button" class="pill" data-tier="lt90">
+            <span class="pill-dot" style="background:#334155;"></span>Dưới 90% (2)
+          </button>
+        </div>
+      </div>
+
+      <div id="cardsGrid" class="cards-grid"></div>
+
+      <div id="mobileMoreWrap" class="mobile-more-wrap">
+        <button type="button" id="btnMobileMore" class="btn-more">Xem đầy đủ 51 Ủy viên</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       CHÂN TRANG (NAVY ĐẬM)
+       =================================================================== -->
+  <section class="footer-band" aria-label="Chân trang">
+    <div class="container">
+      <footer class="site-footer">
+        Kết quả được lập thành 3 bản và thông qua Đại hội ngày 22 tháng 12 năm 2026 • Hội Nhà báo Việt Nam khóa XII (2026 – 2031).
+      </footer>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. DỮ LIỆU 51 ỦY VIÊN BAN CHẤP HÀNH TRÚNG CỬ (CHÍNH XÁC 100%)
+         ===================================================================== */
+      const ELECTED_51 = [
+        { stt: 1, name: 'Đoàn Xuân Bộ', votes: 507, pct: 99.22 },
+        { stt: 2, name: 'Phạm Mạnh Hùng', votes: 507, pct: 99.22 },
+        { stt: 3, name: 'Đỗ Đức Hoàng', votes: 506, pct: 99.02 },
+        { stt: 4, name: 'Lê Văn Minh', votes: 505, pct: 98.83 },
+        { stt: 5, name: 'Nguyễn Thế Lãm', votes: 502, pct: 98.24 },
+        { stt: 6, name: 'Phan Toàn Thắng', votes: 502, pct: 98.24 },
+        { stt: 7, name: 'Lê Trường Giang', votes: 501, pct: 98.04 },
+        { stt: 8, name: 'Lê Hồng Phước', votes: 501, pct: 98.04 },
+        { stt: 9, name: 'Mai Đức Thông', votes: 501, pct: 98.04 },
+        { stt: 10, name: 'Hoàng Minh Sơn', votes: 500, pct: 97.85 },
+        { stt: 11, name: 'Phạm Văn Tuấn', votes: 500, pct: 97.85 },
+        { stt: 12, name: 'Nguyễn Thanh Liêm', votes: 499, pct: 97.65 },
+        { stt: 13, name: 'Trần Minh Ngọc', votes: 499, pct: 97.65 },
+        { stt: 14, name: 'Trương Thành Trung', votes: 499, pct: 97.65 },
+        { stt: 15, name: 'Hồ Xuân Ánh', votes: 498, pct: 97.46 },
+        { stt: 16, name: 'Đào Phạm Hoàng Quyên', votes: 498, pct: 97.46 },
+        { stt: 17, name: 'Trần Thái Sơn', votes: 498, pct: 97.46 },
+        { stt: 18, name: 'Nguyễn Văn Hoài', votes: 497, pct: 97.26 },
+        { stt: 19, name: 'Lê Quốc Minh', votes: 497, pct: 97.26 },
+        { stt: 20, name: 'Nguyễn Ngọc Toàn', votes: 496, pct: 97.06 },
+        { stt: 21, name: 'Nguyễn Thị Trường Giang', votes: 495, pct: 96.87 },
+        { stt: 22, name: 'Tống Văn Thanh', votes: 495, pct: 96.87 },
+        { stt: 23, name: 'Nguyễn Thị Sự', votes: 494, pct: 96.67 },
+        { stt: 24, name: 'Nguyễn Mạnh Tuấn', votes: 494, pct: 96.67 },
+        { stt: 25, name: 'Lê Trần Nguyên Huy', votes: 493, pct: 96.48 },
+        { stt: 26, name: 'Đặng Thị Thu Hương', votes: 493, pct: 96.48 },
+        { stt: 27, name: 'Nguyễn Hồng Sâm', votes: 493, pct: 96.48 },
+        { stt: 28, name: 'Ngô Minh Toàn', votes: 493, pct: 96.48 },
+        { stt: 29, name: 'Phạm Văn Tú', votes: 492, pct: 96.28 },
+        { stt: 30, name: 'Dương Trung Ý', votes: 492, pct: 96.28 },
+        { stt: 31, name: 'Phạm Thị Thanh Huyền', votes: 491, pct: 96.09 },
+        { stt: 32, name: 'Lê Huy Toàn', votes: 490, pct: 95.89 },
+        { stt: 33, name: 'Vũ Văn Thượng', votes: 489, pct: 95.69 },
+        { stt: 34, name: 'Phùng Công Sưởng', votes: 484, pct: 94.72 },
+        { stt: 35, name: 'Trần Trọng Dũng', votes: 483, pct: 94.52 },
+        { stt: 36, name: 'Đào Bích Vân', votes: 483, pct: 94.52 },
+        { stt: 37, name: 'Huỳnh Tấn Phát', votes: 481, pct: 94.13 },
+        { stt: 38, name: 'Nguyễn Ngọc Thạch', votes: 481, pct: 94.13 },
+        { stt: 39, name: 'Tạ Đình Nghĩa', votes: 480, pct: 93.93 },
+        { stt: 40, name: 'Nguyễn Đức Lợi', votes: 478, pct: 93.54 },
+        { stt: 41, name: 'Nguyễn Ngọc Hiển', votes: 474, pct: 92.76 },
+        { stt: 42, name: 'Đỗ Triệu Phong', votes: 472, pct: 92.37 },
+        { stt: 43, name: 'Phạm Đức Thái', votes: 471, pct: 92.17 },
+        { stt: 44, name: 'Phí Quốc Thuyên', votes: 470, pct: 91.98 },
+        { stt: 45, name: 'Nguyễn Văn Minh', votes: 467, pct: 91.39 },
+        { stt: 46, name: 'Hoàng Chung Thảo', votes: 466, pct: 91.19 },
+        { stt: 47, name: 'Trần Thị Hương Giang', votes: 462, pct: 90.41 },
+        { stt: 48, name: 'Lê Mỹ Ái Linh', votes: 462, pct: 90.41 },
+        { stt: 49, name: 'Nguyễn Thị Hải Vân', votes: 460, pct: 90.02 },
+        { stt: 50, name: 'Lê Thế Vinh', votes: 442, pct: 86.50 },
+        { stt: 51, name: 'Vũ Mạnh Hà', votes: 421, pct: 82.39 }
+      ];
+
+      /* =====================================================================
+         2. TRẠNG THÁI & TIỆN ÍCH
+         ===================================================================== */
+      let activeTier = 'all';
+      let searchQuery = '';
+      let mobileExpanded = false;
+      let lastWidth = window.innerWidth;
+
+      function normalizeVi(str) {
+        return str
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/Đ/g, 'D')
+          .toLowerCase()
+          .trim();
+      }
+
+      function formatPct(num) {
+        return num.toFixed(2).replace('.', ',');
+      }
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function getTierKey(pct) {
+        if (pct >= 98) return 'gt98';
+        if (pct >= 95) return '95to98';
+        if (pct >= 90) return '90to95';
+        return 'lt90';
+      }
+
+      function isMobileView() {
+        return window.innerWidth <= 640;
+      }
+
+      function notifyHeight() {
+        try {
+          if (window.parent && window.parent !== window) {
+            const height = Math.max(
+              document.body.scrollHeight,
+              document.documentElement.scrollHeight
+            );
+            window.parent.postMessage({ type: 'resize-infographic', height: height }, '*');
+          }
+        } catch (err) {
+          // Bỏ qua nếu bị chặn cross-origin
+        }
+      }
+
+      /* =====================================================================
+         3. LỌC, TÌM KIẾM & HIỂN THỊ LƯỚI THẺ 51 ỦY VIÊN
+         ===================================================================== */
+      const cardsGrid = document.getElementById('cardsGrid');
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+      const mobileMoreWrap = document.getElementById('mobileMoreWrap');
+      const btnMobileMore = document.getElementById('btnMobileMore');
+
+      function renderCards() {
+        const q = normalizeVi(searchQuery);
+        const filtered = ELECTED_51.filter(function (item) {
+          const matchTier = activeTier === 'all' || getTierKey(item.pct) === activeTier;
+          const matchSearch = !q || normalizeVi(item.name).indexOf(q) !== -1;
+          return matchTier && matchSearch;
+        });
+
+        if (filtered.length === 0) {
+          cardsGrid.style.display = 'block';
+          cardsGrid.innerHTML =
+            '<div class="empty-box">' +
+              '<p>Không tìm thấy Ủy viên phù hợp với từ khóa hoặc bộ lọc hiện tại.</p>' +
+              '<button type="button" id="btnReset" class="btn-reset">Hiển thị lại tất cả</button>' +
+            '</div>';
+          mobileMoreWrap.classList.remove('visible');
+          document.getElementById('btnReset').addEventListener('click', resetFilters);
+          notifyHeight();
+          return;
+        }
+
+        const shouldTruncate = isMobileView() && !mobileExpanded && activeTier === 'all' && !q && filtered.length > 12;
+        const visibleItems = shouldTruncate ? filtered.slice(0, 12) : filtered;
+
+        cardsGrid.style.display = 'grid';
+        cardsGrid.innerHTML = visibleItems.map(function (item) {
+          const tier = getTierKey(item.pct);
+          return (
+            '<article class="member-card tier-' + tier + '">' +
+              '<div class="card-top">' +
+                '<span class="card-stt tabular">#' + pad2(item.stt) + '</span>' +
+                '<span class="card-pct tabular">' + formatPct(item.pct) + '%</span>' +
+              '</div>' +
+              '<div class="card-name">' + item.name + '</div>' +
+              '<div class="card-votes tabular">' + item.votes + ' / 511 phiếu</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        mobileMoreWrap.classList.toggle('visible', shouldTruncate);
+        notifyHeight();
+      }
+
+      function resetFilters() {
+        activeTier = 'all';
+        searchQuery = '';
+        searchInput.value = '';
+        searchClear.classList.remove('visible');
+        document.querySelectorAll('.pill').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tier') === 'all');
+        });
+        renderCards();
+      }
+
+      document.querySelectorAll('.pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTier = btn.getAttribute('data-tier');
+          document.querySelectorAll('.pill').forEach(function (p) {
+            p.classList.toggle('active', p === btn);
+          });
+          renderCards();
+        });
+      });
+
+      searchInput.addEventListener('input', function () {
+        searchQuery = searchInput.value;
+        searchClear.classList.toggle('visible', searchQuery.length > 0);
+        renderCards();
+      });
+
+      searchClear.addEventListener('click', function () {
+        searchQuery = '';
+        searchInput.value = '';
+        searchClear.classList.remove('visible');
+        searchInput.focus();
+        renderCards();
+      });
+
+      btnMobileMore.addEventListener('click', function () {
+        mobileExpanded = true;
+        renderCards();
+      });
+
+      /* =====================================================================
+         4. KHỞI TẠO, IN ẤN & TỐI ƯU IFRAME CMS
+         ===================================================================== */
+      window.addEventListener('beforeprint', function () {
+        mobileExpanded = true;
+        renderCards();
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth !== lastWidth) {
+          lastWidth = window.innerWidth;
+          renderCards();
+        }
+        notifyHeight();
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        renderCards();
+        notifyHeight();
+
+        if ('ResizeObserver' in window) {
+          const ro = new ResizeObserver(notifyHeight);
+          ro.observe(document.body);
+        }
+      });
+
+      window.addEventListener('load', notifyHeight);
+    })();
+  </script>
+</body>
+</html>
