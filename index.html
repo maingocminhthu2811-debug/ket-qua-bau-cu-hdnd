@@ -34,7 +34,6 @@
 
       --bg-cream: #FAF8F5;
       --bg-white: #FFFFFF;
-      --bg-navy: #0F172A;
 
       --ink: #0F172A;
       --ink-muted: #475569;
@@ -59,9 +58,16 @@
     html {
       scroll-behavior: smooth;
       color-scheme: light only;
+      background-color: var(--bg-cream);
     }
 
-    html, body {
+    @supports (overflow-x: clip) {
+      html {
+        overflow-x: clip;
+      }
+    }
+
+    body {
       margin: 0;
       padding: 0;
       font-family: var(--font-sans);
@@ -97,8 +103,14 @@
       word-break: break-word;
     }
 
-    svg, svg * {
+    svg {
+      transform-box: border-box;
+      transform-origin: center center;
+    }
+
+    svg * {
       transform-box: fill-box;
+      transform-origin: center center;
     }
 
     .container {
@@ -128,6 +140,7 @@
 
     .hero {
       position: relative;
+      background-color: #781212;
       background:
         radial-gradient(ellipse 72% 68% at 50% 42%, rgba(190, 32, 32, 0.55) 0%, rgba(120, 21, 21, 0.15) 55%, transparent 100%),
         linear-gradient(135deg, #4B0909 0%, #781212 30%, #9E1B1B 64%, #5C0C0C 100%);
@@ -137,6 +150,7 @@
       padding: 68px 0 120px;
       text-align: center;
       overflow: hidden;
+      overflow: clip;
       border-bottom: 1px solid rgba(251, 191, 36, 0.35);
     }
 
@@ -173,7 +187,7 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: min(860px, 120vw);
+      width: min(860px, 100%);
       height: 420px;
       transform: translate(-50%, -52%);
       background: radial-gradient(ellipse at center, rgba(254, 240, 138, 0.16) 0%, rgba(217, 119, 6, 0.07) 40%, transparent 72%);
@@ -334,6 +348,7 @@
 
     .hero-title-main {
       display: inline-block;
+      padding: 2px 0;
       color: #FFFFFF;
       text-shadow:
         0 2px 0 rgba(74, 8, 8, 0.8),
@@ -343,7 +358,8 @@
 
     .hero-title-gold {
       display: inline-block;
-      margin-top: 4px;
+      margin-top: 2px;
+      padding: 4px 2px;
       color: #FEF08A;
       background: linear-gradient(
         110deg,
@@ -364,9 +380,11 @@
 
     .hero-sub {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       max-width: 100%;
+      min-width: 0;
       padding: 8px 20px;
       border-radius: 999px;
       background-color: rgba(58, 7, 7, 0.44);
@@ -379,6 +397,7 @@
       margin: 0;
       font-weight: 500;
       letter-spacing: 0.02em;
+      text-align: center;
       overflow-wrap: anywhere;
       word-break: break-word;
       opacity: 0;
@@ -486,6 +505,8 @@
       color: var(--crimson);
       margin-bottom: 8px;
       letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .kpi-label {
@@ -493,6 +514,8 @@
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     /* =====================================================================
@@ -867,6 +890,10 @@
       min-width: 0;
     }
 
+    .card-top > * {
+      min-width: 0;
+    }
+
     .card-stt {
       font-size: 12px;
       font-weight: 700;
@@ -951,6 +978,8 @@
     .footer-band {
       position: relative;
       overflow: hidden;
+      overflow: clip;
+      background-color: #781212;
       background:
         radial-gradient(ellipse 70% 120% at 50% 50%, rgba(190, 32, 32, 0.55) 0%, rgba(120, 21, 21, 0.15) 55%, transparent 100%),
         linear-gradient(135deg, #4B0909 0%, #781212 30%, #9E1B1B 64%, #5C0C0C 100%);
@@ -1007,6 +1036,7 @@
     .reveal.is-visible {
       opacity: 1;
       transform: none;
+      will-change: auto;
     }
 
     .member-card.reveal {
@@ -1020,6 +1050,7 @@
     .member-card.reveal.is-visible {
       opacity: 1;
       transform: none;
+      will-change: auto;
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -1393,7 +1424,7 @@
   </section>
 
   <!-- ===================================================================
-       CHÂN TRANG (NAVY ĐẬM)
+       CHÂN TRANG (ĐỎ SON ĐỒNG BỘ HERO)
        =================================================================== -->
   <section class="footer-band reveal" aria-label="Chân trang">
     <div class="container">
@@ -1772,9 +1803,18 @@
         });
       }
 
+      function checkIframeFullReveal() {
+        if (isInIframe && document.documentElement.scrollHeight <= window.innerHeight + 120) {
+          revealInView(true);
+        } else {
+          revealInView(false);
+        }
+      }
+
       window.addEventListener('resize', function () {
         scheduleNotifyHeight();
         updateScrollEffects();
+        checkIframeFullReveal();
       }, { passive: true });
 
       function init() {
@@ -1786,17 +1826,20 @@
 
         if (isInIframe) {
           setTimeout(function () {
-            if (document.documentElement.scrollHeight <= window.innerHeight + 120) {
-              revealInView(true);
-            } else {
-              revealInView(false);
-            }
+            checkIframeFullReveal();
             scheduleNotifyHeight();
           }, 350);
+          setTimeout(function () {
+            checkIframeFullReveal();
+            scheduleNotifyHeight();
+          }, 950);
         }
 
         if ('ResizeObserver' in window) {
-          const ro = new ResizeObserver(scheduleNotifyHeight);
+          const ro = new ResizeObserver(function () {
+            scheduleNotifyHeight();
+            checkIframeFullReveal();
+          });
           ro.observe(document.body);
         }
 
@@ -1813,7 +1856,7 @@
 
       window.addEventListener('load', function () {
         updateScrollEffects();
-        revealInView(false);
+        checkIframeFullReveal();
         scheduleNotifyHeight();
       });
     })();
