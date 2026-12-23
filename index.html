@@ -55,21 +55,19 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
     html {
       scroll-behavior: smooth;
       color-scheme: light only;
       background-color: var(--bg-cream);
     }
 
-    @supports (overflow-x: clip) {
-      html {
-        overflow-x: clip;
-      }
-    }
-
     body {
-      margin: 0;
-      padding: 0;
       font-family: var(--font-sans);
       color: var(--ink);
       background-color: var(--bg-cream);
@@ -77,8 +75,6 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       -webkit-text-size-adjust: 100%;
-      overflow-x: hidden;
-      overflow-x: clip;
     }
 
     .tabular {
@@ -1534,17 +1530,13 @@
 
       let heightTimer = null;
 
-      function notifyHeight() {
+      function sendHeight() {
         try {
+          const height = Math.ceil(
+            document.body ? document.body.scrollHeight : document.documentElement.scrollHeight
+          );
           if (window.parent && window.parent !== window) {
-            const height = Math.ceil(
-              Math.max(
-                document.body ? document.body.scrollHeight : 0,
-                document.documentElement ? document.documentElement.scrollHeight : 0,
-                document.documentElement ? document.documentElement.getBoundingClientRect().height : 0
-              )
-            );
-            window.parent.postMessage({ type: 'resize-infographic', height: height }, '*');
+            window.parent.postMessage({ type: 'resize-bau-cu', height: height }, '*');
             if (window.parentIFrame && typeof window.parentIFrame.size === 'function') {
               window.parentIFrame.size(height);
             }
@@ -1558,7 +1550,7 @@
         if (heightTimer) return;
         heightTimer = requestAnimationFrame(function () {
           heightTimer = null;
-          notifyHeight();
+          sendHeight();
         });
       }
 
@@ -1804,7 +1796,7 @@
       }
 
       function checkIframeFullReveal() {
-        if (isInIframe && document.documentElement.scrollHeight <= window.innerHeight + 120) {
+        if (isInIframe) {
           revealInView(true);
         } else {
           revealInView(false);
@@ -1812,7 +1804,7 @@
       }
 
       window.addEventListener('resize', function () {
-        scheduleNotifyHeight();
+        sendHeight();
         updateScrollEffects();
         checkIframeFullReveal();
       }, { passive: true });
@@ -1821,30 +1813,30 @@
         setupRevealObserver();
         renderCards();
         updateScrollEffects();
-        revealInView(false);
-        scheduleNotifyHeight();
+        revealInView(isInIframe);
+        sendHeight();
 
         if (isInIframe) {
           setTimeout(function () {
             checkIframeFullReveal();
-            scheduleNotifyHeight();
+            sendHeight();
           }, 350);
           setTimeout(function () {
             checkIframeFullReveal();
-            scheduleNotifyHeight();
+            sendHeight();
           }, 950);
         }
 
         if ('ResizeObserver' in window) {
           const ro = new ResizeObserver(function () {
-            scheduleNotifyHeight();
+            sendHeight();
             checkIframeFullReveal();
           });
           ro.observe(document.body);
         }
 
         if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(scheduleNotifyHeight);
+          document.fonts.ready.then(sendHeight);
         }
       }
 
@@ -1857,7 +1849,7 @@
       window.addEventListener('load', function () {
         updateScrollEffects();
         checkIframeFullReveal();
-        scheduleNotifyHeight();
+        sendHeight();
       });
     })();
   </script>
